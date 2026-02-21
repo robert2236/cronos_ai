@@ -37,117 +37,93 @@ Un asistente conversacional bilingüe para explorar la historia, conceptos y apl
 | POO | - | Programación Orientada a Objetos para estructura modular |
 | Anaconda | - | Gestión de entornos virtuales y dependencias |
 
----
-
-## 📁 ESTRUCTURA DEL PROYECTO
-
-```text
-cronos-ai/
-├── src/
-│   ├── __init__.py
-│   ├── config.py              # Configuración del bot
-│   ├── bot.py                 # Inicialización del chatbot
-│   ├── train.py               # Entrenamiento del bot
-│   ├── chat.py                # Interfaz de chat
-│   └── adapters/
-│       ├── __init__.py
-│       └── cronos_ia.py       # 🧠 ADAPTADOR PRINCIPAL (bilingüe)
-├── data/
-│   ├── database.sqlite3       # Base de datos (auto-generada)
-│   └── custom_corpus.yml      # Corpus personalizado (opcional)
-├── notebooks/                  # Jupyter notebooks para pruebas
-├── tests/                      # Tests unitarios
-├── main.py                     # Punto de entrada principal
-├── run.py                      # Script simplificado de ejecución
-├── test_cronos.py              # Pruebas del adaptador
-├── environment.yml             # Dependencias conda
-├── requirements.txt            # Dependencias pip
-├── .gitignore                  # Archivos ignorados por git
-└── README.md                   # Este archivo
+---  
 
 🧠 ARQUITECTURA DEL ADAPTADOR
-El corazón del proyecto es la clase CronologiaIAAdapter que:
+-----------------------------
 
-Detecta el idioma de la consulta (español/inglés)
+El corazón del proyecto es la clase CronologiaIAAdapter. Este componente actúa como el cerebro lógico que procesa la entrada del usuario antes de consultar la base de datos:
 
-Analiza palabras clave para identificar el tema
+   Detección de idioma: Identifica si la consulta es en español o inglés.
+   Análisis de palabras clave: Escanea el texto para identificar el tema (año, persona, concepto o aplicación).
+   Búsqueda estructurada: Consulta la base de conocimiento organizada en diccionarios y SQLite.
+   Generación de respuesta: Construye la salida en el idioma detectado originalmente.
 
-Busca en la base de conocimiento estructurada en diccionarios
+ Ejemplo simplificado de la detección de idioma
+    def detectaridioma(self, texto):
+        ingles = ['what', 'who', 'the', 'is']
+        espanol = ['qué', 'quién', 'el', 'es']
 
-Genera respuestas en el mismo idioma de la pregunta
+-----------------------------
+    
+---
 
-python
-# Ejemplo simplificado de la detección de idioma
-def detectar_idioma(self, texto):
-    ingles = ['what', 'who', 'the', 'is']
-    espanol = ['qué', 'quién', 'el', 'es']
-    # Análisis comparativo
-    return 'en' if cont_ingles >= cont_espanol else 'es'
-🤝 CONTRIBUIR
-¡Las contribuciones son bienvenidas! Puedes ayudar de varias formas:
+## 🤝 CONTRIBUIR
 
-🐛 Reportar bugs - Abre un issue
+¡Las contribuciones son bienvenidas! Puedes ayudar a que **Cronos-AI** crezca de las siguientes formas:
 
-💡 Sugerir características - Comparte tus ideas
+* **🐛 Reportar bugs:** Abre un *issue* detallando el error y cómo reproducirlo.
+* **💡 Sugerir características:** Comparte tus ideas para nuevas funcionalidades o diálogos.
+* **📚 Ampliar conocimiento:** Añade más hitos históricos o precursores a la base de datos.
+* **🌐 Mejorar traducciones:** Ayuda a perfeccionar el soporte bilingüe (ES/EN).
+* **📖 Documentación:** Mejora este archivo README o los comentarios técnicos del código.
 
-📚 Ampliar conocimiento - Añade más hitos o precursores
+### Pasos para contribuir
 
-🌐 Mejorar traducciones - Ayuda con el soporte bilingüe
+1.  **Fork** el repositorio.
+2.  **Clona** tu fork localmente:
+    ```bash
+    git clone [https://github.com/tu-usuario/cronos-ai.git](https://github.com/tu-usuario/cronos-ai.git)
+    ```
+3.  Crea una **rama** para tu funcionalidad:
+    ```bash
+    git checkout -b feature/nueva-funcionalidad
+    ```
+4.  Realiza tus **cambios** y haz un commit descriptivo:
+    ```bash
+    git commit -m "Añade [funcionalidad/hito]: descripción breve"
+    ```
+5.  Sube los cambios a tu repositorio (**Push**):
+    ```bash
+    git push origin feature/nueva-funcionalidad
+    ```
+6.  Abre un **Pull Request** desde GitHub.
 
-📖 Documentación - Mejora este README
+---
 
-Pasos para contribuir
-bash
-# 1. Fork el repositorio
-# 2. Clona tu fork
-git clone https://github.com/tu-usuario/cronos-ai.git
+## 📄 LICENCIA
 
-# 3. Crea una rama
-git checkout -b feature/nueva-funcionalidad
+Este proyecto está bajo la **Licencia MIT**. Puedes consultar el archivo [LICENSE](LICENSE) para más detalles.
 
-# 4. Haz tus cambios y commit
-git commit -m "Añade nueva funcionalidad"
+---
 
-# 5. Push a tu fork
-git push origin feature/nueva-funcionalidad
+## 📖 REFERENCIAS ACADÉMICAS (APA 7ª ed.)
 
-# 6. Abre un Pull Request
-📄 LICENCIA
-Este proyecto está bajo la licencia MIT. Ver el archivo LICENSE para más detalles.
+* **Turing, A. M. (1950).** *Computing machinery and intelligence*. Mind, 59(236), 433-460.
+* **McCarthy, J., Minsky, M., Shannon, C. E., & Rochester, N. (1955).** *A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence*.
+* **Rosenblatt, F. (1958).** *The perceptron: A probabilistic model for information storage and organization in the brain*. Psychological Review, 65(6), 386-408.
+* **Searle, J. R. (1980).** *Minds, brains, and programs*. Behavioral and Brain Sciences, 3(3), 417-424.
+* **LeCun, Y., Bengio, Y., & Hinton, G. (2015).** *Deep learning*. Nature, 521(7553), 436-444.
+* **Russell, S., & Norvig, P. (2020).** *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson.
 
-📖 REFERENCIAS ACADÉMICAS (APA 7ª ed.)
-Turing, A. M. (1950). Computing machinery and intelligence. Mind, 59(236), 433-460.
+---
 
-McCarthy, J., Minsky, M., Shannon, C. E., & Rochester, N. (1955). A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence.
+## 👨‍💻 AUTOR
 
-Rosenblatt, F. (1958). The perceptron: A probabilistic model for information storage and organization in the brain. Psychological Review, 65(6), 386-408.
+**Roberto Cuberos** *Ingeniería en Inteligencia Artificial* **Instituto Profesional de Líderes** 📧 [robertocuberos@gmail.com](mailto:robertocuberos@gmail.com)
 
-Searle, J. R. (1980). Minds, brains, and programs. Behavioral and Brain Sciences, 3(3), 417-424.
+---
 
-LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444.
+## 🙏 AGRADECIMIENTOS
 
-Russell, S., & Norvig, P. (2020). Artificial Intelligence: A Modern Approach (4th ed.). Pearson.
+* A los pioneros de la Inteligencia Artificial cuyo trabajo documentamos en este museo virtual.
+* A la comunidad *open source* de Python y a los desarrolladores de **ChatterBot**.
+* Al **Instituto Profesional IPL** por el apoyo académico y la guía estratégica en este proyecto.
 
-👨‍💻 AUTOR
-Roberto Cuberos
-INGENIERIA EN INTELIGENCIA ARTIFICIAL - INSTITUTO PROFESIONAL DE LIDERES
-robertocuberos@gmail.com
+---
 
+> "El futuro de la IA se construye sobre los hombros de gigantes."
 
-🙏 AGRADECIMIENTOS
-A los pioneros de la Inteligencia Artificial cuyo trabajo documentamos
+**Cronos-AI** — *Preservando la historia de la Inteligencia Artificial, un diálogo a la vez.*
 
-A la comunidad open source de Python y ChatterBot
-
-
-Al Instituto Profesional IPL por el apoyo académico
-
-⭐ ¡DALE UNA ESTRELLA!
-Si este proyecto te fue útil, considera darle una estrella en GitHub. ¡Gracias!
-
-<div align="center">
-Cronos-AI - Preservando la historia de la Inteligencia Artificial, un diálogo a la vez
-
-"El futuro de la IA se construye sobre los hombros de gigantes"
-
-</div> ```
+⭐ **¿Te resultó útil?** ¡Considera darle una estrella a este repositorio en GitHub para apoyar el proyecto!
